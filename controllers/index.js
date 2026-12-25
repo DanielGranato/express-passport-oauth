@@ -21,12 +21,26 @@ exports.signup = async (req, res, next) => {
     const user = new User(username, email, password)
     try {
         await user.save()
-        res.redirect('/members')
+        res.redirect('/')
     } catch (err) {
         console.log(err);
         res.redirect('/signup')
     }
 }
 
-
+exports.login = async(req, res, next) => {
+    const {email, password} = req.body
+    
+    try {
+        const user = await User.findOne(email, password)
+        if (user) {
+            res.redirect('/members')
+        } else {
+            res.render('index')
+        }
+    } catch (err) {
+        console.log(err)
+        res.render('index')
+    }
+}
 
