@@ -8,4 +8,6 @@ const sessionStore = new MongoDBStore(
     collection: 'sessions'
 })
 
+sessionStore.on('error', (erro) => console.log('Erro na sessão:', erro))
+
 module.exports = sessionStore
