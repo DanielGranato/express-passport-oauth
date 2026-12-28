@@ -36,9 +36,10 @@ exports.login = async(req, res, next) => {
     try {
         const user = await User.findOne(email, password)
         if (user) {
+            req.session.user = { id: user._id, username:user.username, email: user.email}
             res.redirect('/members')
         } else {
-            res.render('index')
+            res.render('index', { error: 'Email ou senha inválidos' })
         }
     } catch (err) {
         console.log(err)
@@ -47,10 +48,18 @@ exports.login = async(req, res, next) => {
 }
 
 exports.checkAuth = (req, res, next) => {
-    const auth = false
-    if (auth) {
+    if (req.session && req.session.user) {
         next()
     } else {
         res.redirect('/')
     }
+}
+
+exports.logout = (req, res, next) => {
+    req.session.destroy(err => {
+        if (err) {
+            console.log(err);
+        }
+        res.redirect('/')
+    })
 }
