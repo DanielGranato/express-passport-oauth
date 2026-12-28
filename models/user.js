@@ -13,6 +13,11 @@ class User {
         return db.collection('users').insertOne(this)
     }
 
+    static async findByEmail(email) {
+        const db = getDb()
+        return db.collection('users').findOne({email: email})
+    }
+
     static async findOne(email, password) {
         const db = getDb()
         const user = await db.collection('users').findOne({email: email})
