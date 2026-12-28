@@ -1,14 +1,21 @@
 const passport = require('passport')
 const GitHubStrategy = require('passport-github2').Strategy
-require('dotenv').config()
+const User = require('./models/user')
 
+// Guarda na sessão só o _id do usuário no Mongo
 passport.serializeUser(function (user, done) {
-    done(null, user)
+    done(null, user._id.toString())
 })
 
-
-passport.deserializeUser(function (obj, done) {
-    done(null, obj)
+// A cada requisição, busca o usuário completo no banco a partir do _id
+passport.deserializeUser(async function (id, done) {
+    try {
+        const user = await User.findById(id)
+        // false invalida a sessão se o usuário não existir mais
+        done(null, user || false)
+    } catch (err) {
+        done(err)
+    }
 })
 
 passport.use(new GitHubStrategy({
@@ -16,11 +23,14 @@ passport.use(new GitHubStrategy({
     clientSecret: process.env.GITHUB_CLIENT_SECRET,
     callbackURL: "http://localhost:3000/auth/github/callback"
   },
-  function(accessToken, refreshToken, profile, done) {
-    // User.findOrCreate({ githubId: profile.id }, function (err, user)
-    // console.log(profile);
-      return done(null, profile.id);
-    })
-)
+  async function (accessToken, refreshToken, profile, done) {
+    try {
+      const user = await User.findOrCreateGithub(profile)
+      return done(null, user)
+    } catch (err) {
+      return done(err)
+    }
+  }
+))
 
 module.exports = passport

@@ -1,13 +1,13 @@
 {
-  "name": "nodes",
+  "name": "express-passport-oauth",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express app with email/password login (bcrypt, MongoDB sessions) and GitHub OAuth via Passport",
   "main": "index.js",
   "scripts": {
     "dev": "nodemon app.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Daniel Granato",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
