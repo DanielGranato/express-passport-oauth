@@ -6,7 +6,7 @@ const session = require('express-session')
 const sessionStorage = require('../util/sessionStorage')
 
 router.use(session({
-    secret: 'alura',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     store: sessionStorage
