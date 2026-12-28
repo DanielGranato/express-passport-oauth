@@ -3,7 +3,7 @@ const MongoDBStore = require('connect-mongodb-session')(session);
 
 const sessionStore = new MongoDBStore(
 {
-    uri: 'mongodb://localhost:27017/',
+    uri: process.env.MONGO_URI,
     databaseName: 'test',
     collection: 'sessions'
 })
